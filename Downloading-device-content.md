@@ -80,7 +80,26 @@ Each condition object contains the following properties:
 
 Below are some examples of the conditions that can be used to control when and where specific ad campaigns are displayed within a digital signage system.
 
-**Example 1**
+**Example 1 **
+```
+ "conditions": [
+                {
+                    "type": "DATE_TIME",
+                    "startDate": "2023-03-31T06:00:00.000Z",
+                    "endDate": "2023-04-02T05:59:59.000Z"
+                }
+            ]
+```
+
+In this example, the ad campaign's conditions are based on a specific date range. The startDate and endDate fields define the time window when the ad should be displayed.
+
+The ad will be displayed:
+
+From March 31, 2023, at 6:00 AM UTC
+Until April 2, 2023, at 5:59:59 AM UTC
+
+
+**Example 2**
 ```
 {
 ...
@@ -111,7 +130,7 @@ Sundays (0), Tuesdays (2), Thursdays (4), and Saturdays (6)
 At every hour of the day (0-23)
 No additional restrictions are set, so the ad will be displayed according to the specified crons.
 
-**Example 2**
+**Example 3**
 ```
 {
 ...
@@ -147,25 +166,6 @@ The ad will be displayed on:
 Every day of the week (0-6)
 Between 4 PM (16) and 7 PM (19)
 No additional restrictions are set, so the ad will be displayed according to the specified crons.
-
-
-**Example 3 **
-```
- "conditions": [
-                {
-                    "type": "DATE_TIME",
-                    "startDate": "2023-03-31T06:00:00.000Z",
-                    "endDate": "2023-04-02T05:59:59.000Z"
-                }
-            ]
-```
-
-In this example, the ad campaign's conditions are based on a specific date range. The startDate and endDate fields define the time window when the ad should be displayed.
-
-The ad will be displayed:
-
-From March 31, 2023, at 6:00 AM UTC
-Until April 2, 2023, at 5:59:59 AM UTC
 
 **Example 4**
 
