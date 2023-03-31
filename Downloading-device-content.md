@@ -207,7 +207,7 @@ The periodicity can be:
 * FIVE_MINUTES
 * EVERY_MINUTE
 
-## Mark synchronization complete
+# Mark synchronization complete
 
 In order for Adstter to identify that the player has completed the synchronization operation it is required that the player notify this event to the following endpoint:
 
@@ -215,13 +215,13 @@ In order for Adstter to identify that the player has completed the synchronizati
 PUT /_ah/api/api/v3/devices/:deviceCode/sync
 ```
 
-## Identifying ads changes
+# Identifying ads changes
 
 The `Get Ads` endpoint retrieves the current ads to be displayed based on specific conditions. Players are responsible for identifying new ads and determining which ads should be removed from the playlists. Additionally, players must ensure that an ad removed from the playlist is no longer available on the disk to prevent unnecessary disk space consumption.
 
 Each ad has its own download URL, identified by the fullview string. This string can be utilized to map the remote node with the local node. Moreover, the `lastUpdated` field is also available, providing a timestamp in ISO 8601 format. This field can be used to determine if the content displayed on the screen has been updated. In this case the players must store the lastUpdated value locally and compare it with the remote value. If the remote value has changed, it indicates that the content has been updated.
 
-## Player statuses
+# Player statuses
 
 On the Adstter platform, a device can have multiple statuses to indicate its current state:
 
