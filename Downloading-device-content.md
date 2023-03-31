@@ -111,18 +111,12 @@ Until April 2, 2023, at 5:59:59 AM UTC
                         "* 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23 * * 2",
                         "* 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23 * * 4",
                         "* 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23 * * 6"
-                    ],
-                    "restrictions": [
-                        "* 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23 * * 0",
-                        "* 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23 * * 2",
-                        "* 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23 * * 4",
-                        "* 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23 * * 6"
                     ]
                 }] 
 ...
 }
 ```
-In this example, the ad campaign's conditions are based on specific times and days of the week. The crons array contains cron expressions for the ad display times, while the restrictions array contains cron expressions for when the ad should be restricted.
+In this example, the ad campaign's conditions are based on specific times and days of the week. The crons array contains cron expressions for the ad display times.
 
 The ad will be displayed on:
 
@@ -145,21 +139,12 @@ No additional restrictions are set, so the ad will be displayed according to the
                         "* 16,17,18,19 * * 4",
                         "* 16,17,18,19 * * 5",
                         "* 16,17,18,19 * * 6"
-                    ],
-                    "restrictions": [
-                        "* 16,17,18,19 * * 0",
-                        "* 16,17,18,19 * * 1",
-                        "* 16,17,18,19 * * 2",
-                        "* 16,17,18,19 * * 3",
-                        "* 16,17,18,19 * * 4",
-                        "* 16,17,18,19 * * 5",
-                        "* 16,17,18,19 * * 6"
                     ]
                 }
  ]
 ...
 ```
-In this example, the ad campaign's conditions are based on specific times and days of the week. The crons array contains cron expressions for the ad display times, while the restrictions array contains cron expressions for when the ad should be restricted.
+In this example, the ad campaign's conditions are based on specific times and days of the week. The crons array contains cron expressions for the ad display times.
 
 The ad will be displayed on:
 
@@ -183,20 +168,11 @@ conditions": [
                         "* 16,17,18,19 * * 4",
                         "* 16,17,18,19 * * 5",
                         "* 16,17,18,19 * * 6"
-                    ],
-                    "restrictions": [
-                        "* 16,17,18,19 * * 0",
-                        "* 16,17,18,19 * * 1",
-                        "* 16,17,18,19 * * 2",
-                        "* 16,17,18,19 * * 3",
-                        "* 16,17,18,19 * * 4",
-                        "* 16,17,18,19 * * 5",
-                        "* 16,17,18,19 * * 6"
                     ]
   }
 ]
 ```
-In this example, the ad campaign's conditions are based on a specific date range and specific times and days of the week. The startDate and endDate fields define the time window when the ad should be displayed, while the crons array contains cron expressions for the ad display times, and the restrictions array contains cron expressions for when the ad should be restricted.
+In this example, the ad campaign's conditions are based on a specific date range and specific times and days of the week. The startDate and endDate fields define the time window when the ad should be displayed, while the crons array contains cron expressions for the ad display times.
 
 The ad will be displayed:
 
