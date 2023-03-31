@@ -206,3 +206,11 @@ The periodicity can be:
 * TEN_MINUTES
 * FIVE_MINUTES
 * EVERY_MINUTE
+
+## Mark synchronization complete
+
+In order for Adstter to identify that the player has completed the synchronization operation it is required that the played notify this event to the following endpoint:
+
+```
+PUT /_ah/api/api/v3/devices/:deviceCode/sync
+```
