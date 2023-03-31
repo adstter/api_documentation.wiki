@@ -80,7 +80,7 @@ Each condition object contains the following properties:
 
 Below are some examples of the conditions that can be used to control when and where specific ad campaigns are displayed within a digital signage system.
 
-**Example 1 **
+**Example 1**
 ```
  "conditions": [
                 {
