@@ -209,7 +209,7 @@ The periodicity can be:
 
 ## Mark synchronization complete
 
-In order for Adstter to identify that the player has completed the synchronization operation it is required that the played notify this event to the following endpoint:
+In order for Adstter to identify that the player has completed the synchronization operation it is required that the player notify this event to the following endpoint:
 
 ```
 PUT /_ah/api/api/v3/devices/:deviceCode/sync
