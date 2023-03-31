@@ -214,3 +214,28 @@ In order for Adstter to identify that the player has completed the synchronizati
 ```
 PUT /_ah/api/api/v3/devices/:deviceCode/sync
 ```
+
+## Identifying ads changes
+
+The `Get Ads` endpoint retrieves the current ads to be displayed based on specific conditions. Players are responsible for identifying new ads and determining which ads should be removed from the playlists. Additionally, players must ensure that an ad removed from the playlist is no longer available on the disk to prevent unnecessary disk space consumption.
+
+Each ad has its own download URL, identified by the fullview string. This string can be utilized to map the remote node with the local node. Moreover, the `lastUpdated` field is also available, providing a timestamp in ISO 8601 format. This field can be used to determine if the content displayed on the screen has been updated. In this case the players must store the lastUpdated value locally and compare it with the remote value. If the remote value has changed, it indicates that the content has been updated.
+
+## Player statuses
+
+On Adstter platform a device can have multiple statuses:
+
+<img width="324" alt="image" src="https://user-images.githubusercontent.com/4163099/229239095-9c56466d-1c66-43a3-b191-d2cd5636b11f.png">
+
+* Green: means that the player is working properly with the latest available content. 
+* Orange: means that the player is online and in syncronization state.
+* Red: means that the player hasn't emit any signal, therefore the player could be offline, poweroff, or a problem may have happen.
+* Gray: means that the player hasn't emit any signal, but that's okay given that in the current time the player should be offline.
+* Exclamation mark (!): This mark is visible when the player has new content and it hasn't synchronized.
+
+This statuses are calculated based on the following calls. 
+
+The player must be calling Adstter platform at most every 15 minutes, if no call has been received the platform will identify the screen as offline. 
+
+When the player finished the synchronization it should call the `Mark synchronization complete` endpoint. This will identify the timestamp on which the player has downloaded the latest content. If this timestamp is greater than the lastUpdate timestamp the green status will be visible. 
+
