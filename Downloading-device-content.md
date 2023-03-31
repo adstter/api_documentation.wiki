@@ -24,7 +24,7 @@ The response payload consists of a JSON object with the following properties:
 * code (String): The code of the ad publisher.
 * lastUpdate (String): The last update timestamp in ISO 8601 format.
 * serverDate (String): The server date timestamp in ISO 8601 format.
-* crons (Array): An array of cron expressions specifying the ad schedule.
+* crons (Array): An array of cron expressions specifying the device schedule, this can be useful to turn on or off the device.
 * regions (Array): An array of region objects, containing details about regions and their associated ads.
 
 ### Ad Object
