@@ -205,3 +205,28 @@ Until April 2, 2023, at 5:59:59 AM UTC
 Every day of the week (0-6)
 Between 4 PM (16) and 7 PM (19)
 No additional restrictions are set, so the ad will be displayed according to the specified crons. Note that the ad will only be displayed during the specified date range and the specified times and days of the week.
+
+Additionally to the presentation conditions the following 2 properties needs to be considered:
+
+```
+{
+"ads": [
+{
+...
+"periodicity": "HOURLY",
+"maxReproductionsByPeriod": "1",
+... 
+}]...
+```
+T
+This two properties specify how many reproduction should an Ad be displayed per period of time. In this case it is indicating that an Ad will be display once every hour.
+
+The periodicity can be:
+
+* HOURLY
+* DAILY
+* HALF_HOUR
+* FIFTEEN_MINUTES
+* TEN_MINUTES
+* FIVE_MINUTES
+* EVERY_MINUTE
