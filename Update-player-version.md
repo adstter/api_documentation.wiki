@@ -54,3 +54,8 @@ curl -X PUT 'https://papirodev.appspot.com/_ah/api/api/v3/devices/{deviceId}' \
 Make sure to replace `{deviceId}` with the actual device ID in the URL.
 All fields in the request body are required. If any of them is missing or invalid, a `400 Bad Request` error will be returned.
 The API does not validate if the systemVersion matches the platform. This has to be ensured by the caller.
+
+### Version in platform
+This will enable to see the device version in the `devices` pages in the platform.
+
+![image](https://github.com/adstter/api_documentation/assets/4163099/052405fb-ef46-4a9e-962d-9d16def00b3f)
