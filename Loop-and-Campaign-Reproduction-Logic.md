@@ -17,11 +17,11 @@ The loop can be imagined like:
 
 The reproduction should be executed as:
 
-Loop 1: Pepsi Video 1 -> Bimbo Video 1 -> CC Video 1 -> PM Video 1
-Loop 2: Pepsi Video 2 -> Bimbo Video 2 -> CC Video 1 -> PM Video 2
-Loop 3: Pepsi Video 3 -> Bimbo Video 1 -> CC Video 1 -> PM Video 1
-Loop 4: Pepsi Video 1 -> Bimbo Video 2 -> CC Video 1 -> PM Video 2
-...
+- Loop 1: Pepsi Video 1 -> Bimbo Video 1 -> CC Video 1 -> PM Video 1
+- Loop 2: Pepsi Video 2 -> Bimbo Video 2 -> CC Video 1 -> PM Video 2
+- Loop 3: Pepsi Video 3 -> Bimbo Video 1 -> CC Video 1 -> PM Video 1
+- Loop 4: Pepsi Video 1 -> Bimbo Video 2 -> CC Video 1 -> PM Video 2
+- ...
 
 In Adstter Platform each Ad has a property named positionInLoop, which is an integer that define the position that correspond to a given brand within the loop, all ads that has the same positionInLoop should be reproduced in the same space, the positionInLoop will be sorted in ascending manner, and the value may have spaces, for example the following positionInLoop are possible: 1 -> 2 -> 5 -> 8 
 
