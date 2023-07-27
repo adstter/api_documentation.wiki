@@ -13,7 +13,7 @@ Now imagine that the following brands have reserved the following spaces in loop
 And each one of them may have different version of the ad that will be reproduced, for example Pepsi have 3 different ads, Bimbo has 2 different ads, Coca Cola have 1 ad, Publimovil has 2 ads. 
 
 The loop can be imagined like:
-![image](https://github.com/adstter/api_documentation/assets/4163099/ddb903af-ae2f-4bea-a713-13e4d3817361)
+![image](https://github.com/adstter/api_documentation/assets/4163099/a998746e-fa82-4d62-badd-5902d0db98a9)
 
 The reproduction should be executed as:
 
