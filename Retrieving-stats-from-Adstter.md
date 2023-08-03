@@ -49,6 +49,10 @@ In case of an error, you will receive a standard HTTP error code along with the 
 ```curl
 curl -X GET "https://papirodev.appspot.com/_ah/api/api/v3/campaigns/12345/stats?startDate=2023-01-01T00:00:00Z&endDate=2023-01-31T23:59:59Z&startIndex=0&endIndex=10"
 ```
+
+### Example Response
+
+```json
 [
   {
     "id": "1234",
@@ -72,10 +76,4 @@ curl -X GET "https://papirodev.appspot.com/_ah/api/api/v3/campaigns/12345/stats?
     ...
   }
 ]
-```
-
-### Example Response
-
-```json
-
 ```
