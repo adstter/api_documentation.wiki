@@ -72,6 +72,10 @@ curl -X GET "https://papirodev.appspot.com/_ah/api/api/v3/campaigns/12345/stats?
     ...
   }
 ]
+```
+
+### Example Response
+
 ```json
 
 ```
