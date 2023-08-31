@@ -27,7 +27,7 @@ To test the notification webhook, you can configure a webhook from https://webho
 4. Save the device
 5. You can click on the button "sync" to force the syncronization
 <img width="1727" alt="image" src="https://github.com/adstter/api_documentation/assets/4163099/0b4c05d2-cf3b-4368-89a9-112d4f20ad3c"> <br/>
-6. Verify the call has been made to the webhook
+6. Verify the call has been made to the webhook <br/>
 <img width="527" alt="image" src="https://github.com/adstter/api_documentation/assets/4163099/9c84b28b-a38c-48df-b3b3-9e0e1f4730ef"> <br/>
 
 # Payload Format
