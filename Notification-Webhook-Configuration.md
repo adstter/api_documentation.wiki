@@ -63,3 +63,19 @@ curl -X POST "https://your-webhook-url.com/endpoint" \
 
 * Ensure the endpoint receiving the webhook is secured via HTTPS to protect the data being transmitted.
 * Optionally, implement authentication on the receiving endpoint for additional security.
+
+# Troubleshooting
+
+1. Not receiving notifications:
+  * Make sure the URL is correct.
+  * Verify that your endpoint is up and running.
+2. Invalid payload data:
+  * Verify the data structure of the payload and ensure it is matching with the expected format.
+3. Connection errors:
+  * Check your network connection and firewall settings.
+
+# FAQs
+1. Can I change the Webhook URL later?
+* Yes, you can update the URL in the Webhook Configuration section and save it.
+2. What happens if my endpoint is down?
+* Notifications will be lost. It's crucial to maintain high availability for the receiving endpoint.
