@@ -46,7 +46,7 @@ When a device requires synchronization, a POST request will be sent to the speci
 * device: This is the Adstter internal device ID.
 * matchingKey: This is a custom ID configured by the client. It could be any unique identifier like a serial number.
 
-# Example withy cURL
+# Example with cURL
 
 A sample CURL command to simulate the webhook notification can be found below:
 
