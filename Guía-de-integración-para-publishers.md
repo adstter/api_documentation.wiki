@@ -166,10 +166,12 @@ El `dbid.kind` de cada grupo es **`DeviceGroup`** (no `Group` — error común a
 ### 4.3 Pantallas dentro de un grupo
 
 ```bash
-curl -sS -X POST "${BASE}/publishers/v1/groups.findObjectItems?${Q}" "${H[@]}" -d '{
+curl -sS -X PUT "${BASE}/publishers/v1/findObjectsByPublisherGroup?${Q}" "${H[@]}" -d '{
   "kind": "DeviceGroup", "appId": "s~papirodev", "id": "<groupId>"
 }'
 ```
+
+> El cuerpo es el `dbid` del `DeviceGroup`. El método es **`PUT publishers/v1/findObjectsByPublisherGroup`** (no `POST groups.findObjectItems`, que no existe en el API desplegado).
 
 ## 5. Publicar en una pantalla (o grupo) con un calendario
 
