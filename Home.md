@@ -22,6 +22,10 @@ Bienvenido a la wiki de documentación del API de Adstter Digital Signage. Esta 
 - [Report Hourly Statistics](./Report-Hourly-Statistics) — formato exacto con que el player reporta stats al servidor
 - [Retrieving stats from Adstter](./Retrieving-stats-from-Adstter) — endpoint v3 alternativo para consultar stats de una campaña
 
+### Publicación y calendarios
+
+- [PublicationInfo: defaults, herencia y override por anuncio](./PublicationInfo-y-override-por-anuncio) — cómo funciona el calendario de una publicación, y cómo darle a un anuncio su propio horario dentro de una campaña (`publishablegroupitem`)
+
 ### Integración
 
 - [Notification Webhook Configuration](./Notification-Webhook-Configuration) — recibir notificaciones cuando una pantalla requiere sincronización

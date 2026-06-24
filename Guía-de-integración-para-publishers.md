@@ -118,6 +118,8 @@ curl -sS -X PUT "${BASE}/publishables/v1/addItemToPublishableGroup?${Q}" "${H[@]
 
 Para **quitar un anuncio** después (sin eliminar ninguno), usa `PUT /publishables/v1/itemfrompublishablegroup` con la misma forma del body.
 
+> **Calendario propio por anuncio:** por defecto todos los anuncios de la campaña comparten el calendario de la publicación de la campaña (§5). Si necesitas que *un* anuncio corra con su propio horario/fechas dentro de la campaña, se le ata un `PublicationInfo` a su `PublishableGroupItem` vía `PUT publishables/v1/publishablegroupitem`. Ver [PublicationInfo: defaults, herencia y override por anuncio](./PublicationInfo-y-override-por-anuncio).
+
 ### 3.3 Actualizar una campaña
 
 Mismo endpoint que la creación — incluye el `dbid` existente y solo los campos que quieres cambiar.
@@ -229,7 +231,7 @@ curl -sS -X PUT "${BASE}/publish/v1/createUpdatePublication?${Q}" "${H[@]}" -d '
 
 `publicationType`: `ADVERTISING` (slot pagado, lo más común) o `EDITORIAL` (contenido propio / sin pago).
 
-Para un **grupo**, usa `publisher.kind = "DeviceGroup"`. Para una **campaña**, usa `publishable.kind = "Campaign"` y el sistema reparte una publicación por cada anuncio dentro de la campaña.
+Para un **grupo**, usa `publisher.kind = "DeviceGroup"`. Para una **campaña**, usa `publishable.kind = "Campaign"` y el sistema reparte una publicación por cada anuncio dentro de la campaña. Todos esos anuncios comparten este `PublicationInfo` salvo que alguno tenga override propio — ver [PublicationInfo: defaults, herencia y override por anuncio](./PublicationInfo-y-override-por-anuncio).
 
 ### 5.3 Verificar
 
