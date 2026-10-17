@@ -30,6 +30,10 @@ Bienvenido a la wiki de documentación del API de Adstter Digital Signage. Esta 
 
 - [Notification Webhook Configuration](./Notification-Webhook-Configuration) — recibir notificaciones cuando una pantalla requiere sincronización
 
+### Instalación de equipos
+
+- [Instalación de Adstter OS en un equipo nuevo](./Instalación-de-Adstter-OS-en-un-equipo-nuevo) — descargar la imagen, escribirla en el disco, ajustar la BIOS, primer arranque y asignar el código del dispositivo
+
 ### Operaciones
 
 - [Documentación del Sistema de Screenshots](./Documentación-del-Sistema-de-Screenshots) — captura y almacenamiento de screenshots de pantallas
