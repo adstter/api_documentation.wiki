@@ -30,11 +30,27 @@ flowchart LR
 
 ## Paso 1. Descargar la imagen
 
-1. Entra a **GitHub → `adstter/adstter-os` → Releases** (necesitas acceso a la organización `adstter`).
-2. Abre la versión marcada como **Latest** (o la que te indique Adstter).
-3. Descarga el archivo **`adstter-os_<versión>.raw.zst`** (unos 900 MB). Es el disco completo.
-   - No uses `adstter-os_<versión>.tar.zst`: ese es el paquete de actualización, no sirve para instalar.
-4. Descomprímelo para obtener `adstter-os_<versión>.raw` (unos 5 GB):
+### ¿Qué versión instalar? Piloto o live
+
+Adstter publica cada versión de Adstter OS en el **Adstter Marketplace** y la promueve por dos canales:
+
+| Canal | Para qué | Dónde ver cuál es |
+|---|---|---|
+| **Live** | Pantallas de clientes. Es la versión estable | [Marketplace → adstter-os](https://marketplace-8xt74nz1.uc.gateway.dev/ui/apps/adstter-os), fila **Live** |
+| **Piloto** | Equipos de prueba, antes de pasarla a live | [Marketplace → adstter-os](https://marketplace-8xt74nz1.uc.gateway.dev/ui/apps/adstter-os), fila **Piloto** |
+
+Entra con tu cuenta de administrador de Adstter y anota el **número de versión** del canal que vas a instalar (por ejemplo `2026101706`). Si no tienes acceso al Marketplace, pídele el número al equipo de Adstter.
+
+> El botón **Descargar** del Marketplace baja el **paquete de actualización** (`.tar.zst`), que el agente usa para actualizar equipos que ya tienen Adstter OS. **No sirve para instalar un equipo nuevo.** El disco completo para instalar se baja de GitHub, como se explica abajo.
+
+### Descargar el disco completo de esa versión
+
+1. Abre la versión en GitHub (necesitas acceso a la organización `adstter`), cambiando `<versión>` por la que anotaste:
+   - `https://github.com/adstter/adstter-os/releases/tag/v<versión>`, por ejemplo [v2026101706](https://github.com/adstter/adstter-os/releases/tag/v2026101706).
+   - Para pruebas internas también puedes usar la última versión construida: [Releases → Latest](https://github.com/adstter/adstter-os/releases/latest). Puede ser más nueva que piloto y live; no la uses en pantallas de clientes.
+2. En **Assets**, descarga **`adstter-os_<versión>.raw.zst`** (unos 900 MB). Es el disco completo.
+   - No uses `adstter-os_<versión>.tar.zst`: es el mismo paquete de actualización del Marketplace.
+3. Descomprímelo para obtener `adstter-os_<versión>.raw` (unos 5 GB):
    - **Windows:** con [7-Zip](https://www.7-zip.org/) 24 o más reciente, clic derecho → *7-Zip → Extraer aquí*.
    - **macOS / Linux:** `zstd -d adstter-os_<versión>.raw.zst` (en macOS: `brew install zstd`).
 
