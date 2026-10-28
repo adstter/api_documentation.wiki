@@ -32,7 +32,7 @@ Bienvenido a la wiki de documentación del API de Adstter Digital Signage. Esta 
 
 ### Instalación de equipos
 
-- [Instalación de Adstter OS en un equipo nuevo](./Instalación-de-Adstter-OS-en-un-equipo-nuevo) — descargar la imagen, escribirla en el disco, ajustar la BIOS, primer arranque y asignar el código del dispositivo
+- [Instalación de Adstter OS en un equipo nuevo](./Instalación-de-Adstter-OS-en-un-equipo-nuevo) — grabar la memoria del instalador USB, ajustar la BIOS, instalar sin abrir el equipo, primer arranque y asignar el código del dispositivo
 
 ### Operaciones
 

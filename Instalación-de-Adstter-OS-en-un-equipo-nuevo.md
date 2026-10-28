@@ -2,33 +2,34 @@
 
 Guía paso a paso para dejar un equipo de pantalla (Adstter Box Pro u otra mini PC x86) con **Adstter OS**, el sistema de Adstter que arranca directo al player, sin Windows ni escritorio.
 
-> **Estado:** Adstter OS está en **piloto**. Se probó en máquinas virtuales; las pruebas en una Box Pro real están en curso. Para pantallas de clientes en producción, confirma con el equipo de Adstter antes de instalarlo.
+> **Estado:** Adstter OS está en **piloto**. Arranca y reproduce en una Box Pro real; el instalador USB se probó en máquinas virtuales y su prueba en la Box Pro está en curso. Para pantallas de clientes en producción, confirma con el equipo de Adstter antes de instalarlo.
 
 ## Resumen
 
 ```mermaid
 flowchart LR
-  A[1. Descargar la imagen] --> B[2. Escribirla en el disco del equipo]
-  B --> C[3. Ajustar la BIOS]
+  A[1. Grabar la memoria del instalador] --> B[2. Ajustar la BIOS]
+  B --> C[3. Instalar desde la memoria]
   C --> D[4. Primer arranque]
   D --> E[5. Poner el código del dispositivo]
   E --> F[La pantalla reproduce]
 ```
 
-**No hay que instalar nada más.** La imagen ya trae el player de Adstter, Java, los controladores de video y el agente de soporte. Lo único que se configura en el equipo es su **código de dispositivo**.
+**No hay que abrir el equipo ni escribir comandos.** Una memoria USB con el **instalador de Adstter OS** graba el sistema en el disco interno, como el instalador de Windows. La imagen ya trae el player de Adstter, Java, los controladores de video y el agente de soporte. Lo único que se configura en el equipo es su **código de dispositivo**.
 
 ## Lo que necesitas
 
 | | |
 |---|---|
 | Equipo | Mini PC x86 de 64 bits con **UEFI** (Adstter Box Pro 2023 o similar), disco interno de **32 GB o más** |
+| Memoria USB | De **2 GB o más**, para el instalador. Se borra al grabarla |
+| Teclado USB | Para el instalador (y para escribir el código en el equipo, opción A del paso 5) |
 | Red | **Cable de red** con internet (DHCP). La configuración de Wi-Fi desde la pantalla todavía no está disponible |
-| Pantalla y teclado | Monitor o TV por HDMI. Un teclado USB solo si vas a escribir el código en el equipo (opción A del paso 5) |
-| Otra computadora | Windows, macOS o Linux, para descargar la imagen y escribirla |
-| Memoria USB | De 8 GB o más (solo para las opciones 2 y 3 del paso 2) |
+| Pantalla | Monitor o TV por HDMI |
+| Otra computadora | Windows, macOS o Linux, para descargar el instalador y grabar la memoria |
 | Código del dispositivo | El de la pantalla en el panel de Adstter (**Dispositivos**), por ejemplo `6391779411755008` |
 
-## Paso 1. Descargar la imagen
+## Paso 1. Grabar la memoria del instalador
 
 ### ¿Qué versión instalar? Piloto o live
 
@@ -39,87 +40,88 @@ Adstter publica cada versión de Adstter OS en el **Adstter Marketplace** y la p
 | **Live** | Pantallas de clientes. Es la versión estable | [Marketplace → adstter-os](https://marketplace-8xt74nz1.uc.gateway.dev/ui/apps/adstter-os), fila **Live** |
 | **Piloto** | Equipos de prueba, antes de pasarla a live | [Marketplace → adstter-os](https://marketplace-8xt74nz1.uc.gateway.dev/ui/apps/adstter-os), fila **Piloto** |
 
-Entra con tu cuenta de administrador de Adstter y anota el **número de versión** del canal que vas a instalar (por ejemplo `2026101706`). Si no tienes acceso al Marketplace, pídele el número al equipo de Adstter.
+Entra con tu cuenta de administrador de Adstter y anota el **número de versión** del canal que vas a instalar (por ejemplo `2026102800`). Si no tienes acceso al Marketplace, pídele el número al equipo de Adstter.
 
-> El botón **Descargar** del Marketplace baja el **paquete de actualización** (`.tar.zst`), que el agente usa para actualizar equipos que ya tienen Adstter OS. **No sirve para instalar un equipo nuevo.** El disco completo para instalar se baja de GitHub, como se explica abajo.
+> El botón **Descargar** del Marketplace baja el **paquete de actualización** (`.tar.zst`), que el agente usa para actualizar equipos que ya tienen Adstter OS. **No sirve para instalar un equipo nuevo.** El instalador se baja de GitHub, como se explica abajo.
 
-### Descargar el disco completo de esa versión
+### Descargar el instalador
 
 1. Abre la versión en GitHub (necesitas acceso a la organización `adstter`), cambiando `<versión>` por la que anotaste:
-   - `https://github.com/adstter/adstter-os/releases/tag/v<versión>`, por ejemplo [v2026101706](https://github.com/adstter/adstter-os/releases/tag/v2026101706).
+   - `https://github.com/adstter/adstter-os/releases/tag/v<versión>`, por ejemplo [v2026102800](https://github.com/adstter/adstter-os/releases/tag/v2026102800).
    - Para pruebas internas también puedes usar la última versión construida: [Releases → Latest](https://github.com/adstter/adstter-os/releases/latest). Puede ser más nueva que piloto y live; no la uses en pantallas de clientes.
-2. En **Assets**, descarga **`adstter-os_<versión>.raw.zst`** (unos 900 MB). Es el disco completo.
-   - No uses `adstter-os_<versión>.tar.zst`: es el mismo paquete de actualización del Marketplace.
-3. Descomprímelo para obtener `adstter-os_<versión>.raw` (unos 5 GB):
-   - **Windows:** con [7-Zip](https://www.7-zip.org/) 24 o más reciente, clic derecho → *7-Zip → Extraer aquí*.
-   - **macOS / Linux:** `zstd -d adstter-os_<versión>.raw.zst` (en macOS: `brew install zstd`).
+2. En **Assets**, descarga **`adstter-os-installer_<versión>.img`** (unos 1,1 GB). **No hay que descomprimirlo.**
+   - No uses `adstter-os_<versión>.tar.zst`: es el paquete de actualización del Marketplace.
+   - `adstter-os_<versión>.raw.zst` es el disco completo sin instalador; solo hace falta para los métodos manuales (al final de esta página).
 
-> Usa la versión **2026101706 o más reciente**: desde esa versión el equipo aparece solo en el Marketplace para asignarle el código (opción B del paso 5).
+> El instalador existe desde la versión **2026102800**. Con una versión anterior, usa los métodos manuales.
 
-## Paso 2. Escribir la imagen en el disco del equipo
+### Grabar la memoria
 
-Elige **una** de estas opciones. Todas borran por completo el disco donde se escribe.
+Con [balenaEtcher](https://etcher.balena.io/) (Windows, macOS o Linux):
 
-### Opción 1 (recomendada para varios equipos): sacar el disco y escribirlo en otra computadora
+1. **Flash from file** → elige `adstter-os-installer_<versión>.img`.
+2. **Select target** → elige la memoria USB. **Revisa el tamaño y el nombre: si eliges otro disco, lo borras.**
+3. **Flash!** y espera a que termine y verifique (unos 2–5 minutos).
 
-1. Apaga el equipo, desconéctalo y saca el disco interno (SSD M.2 o SATA).
-2. Conéctalo a tu computadora con un **adaptador USB** para ese tipo de disco.
-3. Abre [balenaEtcher](https://etcher.balena.io/) (o [Rufus](https://rufus.ie/) en Windows):
-   1. **Flash from file** → elige `adstter-os_<versión>.raw`. Si no aparece, cambia la extensión a `.img`.
-   2. **Select target** → elige el disco del adaptador. **Revisa el tamaño y el nombre: si eliges el disco equivocado, lo borras.**
-   3. **Flash!** y espera a que termine y verifique (unos 5–10 minutos).
-4. Vuelve a poner el disco en el equipo.
+Con [Rufus](https://rufus.ie/) (Windows): **Dispositivo** → la memoria; **Elección de arranque** → *Disco o imagen ISO* → **SELECCIONAR** el `.img` → **EMPEZAR**. Si pregunta por el modo, elige **DD**.
 
-### Opción 2: sin abrir el equipo, con una memoria USB de Linux
+La memoria queda con el nombre **ADSTTER-OS** y se puede abrir desde Windows: trae un `LEEME.txt` y la carpeta `logs/`, donde el instalador deja un registro de cada equipo que instala. **Una misma memoria sirve para instalar muchos equipos.**
 
-Sirve cuando no puedes sacar el disco.
-
-1. En otra computadora, crea una memoria USB de **Ubuntu** (Ubuntu Desktop, *Try Ubuntu*) con balenaEtcher o Rufus.
-2. Copia `adstter-os_<versión>.raw.zst` en una **segunda** memoria USB (o descárgalo después desde el navegador de Ubuntu).
-3. Arranca el equipo desde la memoria de Ubuntu (menú de arranque, ver el paso 3) y elige **Try Ubuntu**.
-4. Abre una **Terminal** y mira los discos:
-   ```bash
-   lsblk -d -o NAME,SIZE,MODEL,TRAN
-   ```
-   El disco interno es el que **no** dice `usb`: normalmente `nvme0n1`, `sda` o `mmcblk0`.
-5. Escribe la imagen (cambia `<versión>`, la ruta y `nvme0n1` por los tuyos):
-   ```bash
-   zstd -dc /media/ubuntu/<memoria>/adstter-os_<versión>.raw.zst | sudo dd of=/dev/nvme0n1 bs=4M conv=fsync status=progress
-   ```
-6. Cuando termine, escribe `sudo poweroff`, **quita las dos memorias** y sigue con el paso 3.
-
-### Opción 3 (solo para probar): arrancar Adstter OS desde una memoria USB
-
-1. Escribe `adstter-os_<versión>.raw` en una memoria USB de 16 GB o más con balenaEtcher (como en la opción 1, pero eligiendo la memoria).
-2. Conéctala al equipo y arranca desde ella.
-
-El sistema corre desde la memoria y **no toca el disco interno**. Sirve para ver si el equipo es compatible (video, sonido, red) antes de instalar. No la dejes así en una pantalla: las memorias USB se desgastan y fallan con el uso continuo.
-
-> **Próximamente:** un instalador USB de Adstter que copia el sistema al disco interno sin pasos manuales.
-
-## Paso 3. Ajustar la BIOS (una sola vez por equipo)
+## Paso 2. Ajustar la BIOS (una sola vez por equipo)
 
 Entra a la BIOS al encender, normalmente con **Supr (Del)** o **F2**. El menú de arranque de una sola vez suele ser **F7, F11 o F12**, según la placa.
 
 | Opción | Valor | Por qué |
 |---|---|---|
-| Modo de arranque (*Boot mode*, *CSM*) | **UEFI** (CSM desactivado) | Adstter OS solo arranca en UEFI |
-| *Secure Boot* | **Desactivado** | La imagen todavía no está firmada para Secure Boot |
-| Orden de arranque | **El disco interno primero** | Para que arranque solo después de un corte |
+| Modo de arranque (*Boot mode*, *CSM*) | **UEFI** (CSM desactivado) | Adstter OS y su instalador solo arrancan en UEFI |
+| Video (*Video OpROM*, si existe) | **UEFI** | Sin esto la pantalla puede quedar negra en UEFI |
+| *Secure Boot* | **Desactivado** | Adstter OS todavía no está firmado para Secure Boot |
 | Al volver la energía (*Restore on AC power loss*, *Power on after power failure*) | **Power On** / encendido | La pantalla se enciende sola después de un apagón |
 | *Watchdog* (si la BIOS lo tiene) | **Activado** | Adstter OS lo usa para reiniciar el equipo si se congela |
 
-Guarda los cambios (normalmente **F10**) y reinicia.
+El orden de arranque no hace falta cambiarlo: el instalador deja **Adstter OS** primero. Guarda los cambios (normalmente **F10**) y apaga el equipo.
+
+## Paso 3. Instalar desde la memoria
+
+> **Se borra todo el disco interno** (Windows incluido) del equipo donde instales.
+
+1. Conecta la **memoria**, el **teclado** y la pantalla, y enciende el equipo con la tecla del **menú de arranque** (F7, F11 o F12). Elige la opción **UEFI: <nombre de la memoria>**.
+2. El instalador revisa que la imagen esté completa y sea de Adstter (todavía no toca ningún disco):
+
+   ![El instalador verifica la imagen](images/adstter-os/instalador-01-verificando.png)
+
+3. Elige **Instalar Adstter OS** y presiona **Enter**:
+
+   ![Menú del instalador](images/adstter-os/instalador-02-menu.png)
+
+4. El instalador muestra el **disco interno** del equipo, con su tamaño y lo que tiene (por ejemplo *tiene Windows*). La memoria USB nunca aparece. Revisa que sea el disco correcto y elige **Continuar**:
+
+   ![Disco donde se instalará](images/adstter-os/instalador-03-disco.png)
+
+   Si el equipo tiene más de un disco interno, aparece una lista: marca el disco con la **barra espaciadora** y presiona **Enter**.
+
+5. Escribe **BORRAR** y presiona **Enter**. Si escribes otra cosa o eliges *Cancelar*, no se toca ningún disco:
+
+   ![Confirmar con BORRAR](images/adstter-os/instalador-04-confirmar.png)
+
+6. El instalador graba el sistema, verifica lo que grabó y prepara el arranque (unos **3–5 minutos**). **No apagues el equipo ni retires la memoria:**
+
+   ![Grabando Adstter OS](images/adstter-os/instalador-05-grabando.png)
+
+7. Cuando dice **quedó instalado**, **retira la memoria**: el equipo se reinicia solo desde el disco interno.
+
+   ![Instalación terminada](images/adstter-os/instalador-06-terminado.png)
+
+Si algo falla, el instalador muestra el motivo y ofrece **volver a empezar**, apagar o reiniciar. Guarda el registro en la carpeta `logs/` de la memoria (archivo `adstter-os-instalacion_<número de serie>_<fecha>.log`): envíalo a soporte.
 
 ## Paso 4. Primer arranque
 
-1. Conecta el **cable de red** y la pantalla, y enciende el equipo.
+1. Conecta el **cable de red**. Al retirar la memoria, el equipo arranca Adstter OS desde el disco interno.
 2. Aparece el logo de Adstter mientras arranca:
 
    ![Logo de Adstter en el arranque](images/adstter-os/01-logo-arranque.png)
 
-3. La primera vez el sistema prepara el resto del disco para los anuncios (puede tardar un par de minutos; la pantalla puede quedar negra unos segundos). **No lo apagues.**
-4. Se abre el player en la pantalla de configuración, con el estado **Sin configurar**:
+3. Se abre el player en la pantalla de configuración, con el estado **Sin configurar**:
 
    ![Player sin configurar](images/adstter-os/02-player-sin-configurar.png)
 
@@ -170,14 +172,26 @@ En unos minutos (depende de cuántos anuncios tenga que descargar) la pantalla r
 - **Reinicio diario:** está apagado por defecto; Adstter puede activarlo por equipo.
 - **Seguridad:** el equipo no tiene escritorio, ni usuario para entrar, ni acceso remoto abierto. Todo se administra desde Adstter.
 
+## Métodos manuales (sin el instalador)
+
+Solo si no puedes usar el instalador (por ejemplo, con una versión anterior a 2026102800). Necesitas `adstter-os_<versión>.raw.zst` de la misma página de GitHub, descomprimido a `adstter-os_<versión>.raw` (unos 5 GB) con [7-Zip](https://www.7-zip.org/) 24 o más reciente en Windows, o `zstd -d` en macOS/Linux. Después de cualquiera de estos métodos, ajusta la BIOS (paso 2) y pon el disco interno **primero** en el orden de arranque.
+
+- **Sacar el disco y escribirlo en otra computadora:** saca el SSD, conéctalo con un adaptador USB y escribe la `.raw` con balenaEtcher o Rufus (si no aparece, cambia la extensión a `.img`). Revisa bien el disco de destino.
+- **Con una memoria de Ubuntu:** arranca *Try Ubuntu* desde una memoria, copia el `.raw.zst` en una segunda memoria, abre una Terminal, identifica el disco interno con `lsblk -d -o NAME,SIZE,MODEL,TRAN` (el que **no** dice `usb`) y escribe `zstd -dc /media/ubuntu/<memoria>/adstter-os_<versión>.raw.zst | sudo dd of=/dev/<disco> bs=4M conv=fsync status=progress`. Luego `sudo poweroff` y quita las memorias.
+- **Solo para probar, sin instalar:** escribir la `.raw` directamente en una memoria de 16 GB o más hace que el sistema corra **desde la memoria**, sin tocar el disco interno; al retirarla, el equipo vuelve a la BIOS. Sirve para ver si un equipo es compatible. No dejes una pantalla así, no conectes esa memoria a un equipo que ya tiene Adstter OS instalado y no la uses en otro equipo sin volver a grabarla.
+
 ## Problemas comunes
 
 | Qué pasa | Qué hacer |
 |---|---|
-| Arranca Windows u otro sistema | El disco interno no quedó primero en el orden de arranque, o se escribió la imagen en otro disco. Revisa el paso 3 y el disco elegido en el paso 2 |
+| El equipo no arranca desde la memoria o no aparece en el menú de arranque | La BIOS está en *Legacy/CSM* o tiene Secure Boot activado (paso 2). Vuelve a grabar la memoria con balenaEtcher; con Rufus, en modo **DD** |
+| El instalador dice que la imagen está dañada o que la firma no es válida | La memoria se grabó mal o se dañó: vuelve a grabarla con el `.img` descargado de GitHub |
+| «No se encontró un disco interno» | Revisa en la BIOS que el SSD aparezca. El instalador no instala en discos USB ni de menos de 16 GB |
+| Después de instalar vuelve a aparecer el instalador | No retiraste la memoria, o la BIOS pone las memorias USB primero: retírala y reinicia |
+| Arranca Windows u otro sistema | La instalación no terminó o se eligió otro disco: vuelve a instalar (paso 3) y revisa el registro en `logs/` de la memoria |
 | Mensaje de *Secure Boot* o *Security violation* | Desactiva Secure Boot en la BIOS (paso 3) |
 | «No bootable device» | La BIOS está en modo *Legacy/CSM*: cámbiala a **UEFI** |
-| Pantalla negra por más de 5 minutos | Prueba otro cable o puerto HDMI y reinicia. Si sigue igual, prueba la opción 3 del paso 2 y avisa a soporte |
+| Pantalla negra por más de 5 minutos | Prueba otro cable o puerto HDMI y reinicia. Si sigue igual, revisa la opción de video UEFI de la BIOS (paso 2) y avisa a soporte |
 | El equipo no aparece en **Sin código** | Revisa el cable de red y que la red tenga internet. Espera 3 minutos. Confirma que la versión instalada sea 2026101706 o más reciente |
 | Aparece **Desconectado** en el Marketplace | El equipo no se ha anunciado en los últimos 10 minutos: está apagado o sin internet |
 | Asignaste el código pero la pantalla no reproduce | Revisa en el panel de Adstter que el código sea el correcto y que la pantalla tenga contenido publicado |
