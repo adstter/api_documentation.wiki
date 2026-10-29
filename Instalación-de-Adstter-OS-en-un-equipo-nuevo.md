@@ -4,6 +4,13 @@ Guía paso a paso para dejar un equipo de pantalla (Adstter Box Pro u otra mini 
 
 > **Estado:** Adstter OS está en **piloto**. Arranca y reproduce en una Box Pro real; el instalador USB se probó en máquinas virtuales y su prueba en la Box Pro está en curso. Para pantallas de clientes en producción, confirma con el equipo de Adstter antes de instalarlo.
 
+> **¿Vas a probar la versión 2026102900 en un equipo de prueba?** (por ejemplo, una Box Pro que ya corrió Adstter OS desde una memoria)
+> 1. Descarga [`adstter-os-installer_2026102900.img`](https://github.com/adstter/adstter-os/releases/tag/v2026102900) y grábalo en una memoria con balenaEtcher (paso 1). Puede ser la misma memoria de la prueba anterior: se borra al grabarla.
+> 2. BIOS en UEFI, video UEFI y Secure Boot apagado, como ya la tenías (paso 2).
+> 3. Arranca desde la memoria, elige el SSD, escribe **BORRAR** y, al terminar, **retira la memoria** (paso 3).
+> 4. Vuelve a poner el **código del dispositivo** (paso 5): instalar borra todo el disco, también el código.
+> 5. Revisa lo que trae esta versión y qué reportar en [Pantalla, video y audio](#pantalla-video-y-audio).
+
 ## Resumen
 
 ```mermaid
@@ -40,14 +47,14 @@ Adstter publica cada versión de Adstter OS en el **Adstter Marketplace** y la p
 | **Live** | Pantallas de clientes. Es la versión estable | [Marketplace → adstter-os](https://marketplace-8xt74nz1.uc.gateway.dev/ui/apps/adstter-os), fila **Live** |
 | **Piloto** | Equipos de prueba, antes de pasarla a live | [Marketplace → adstter-os](https://marketplace-8xt74nz1.uc.gateway.dev/ui/apps/adstter-os), fila **Piloto** |
 
-Entra con tu cuenta de administrador de Adstter y anota el **número de versión** del canal que vas a instalar (por ejemplo `2026102800`). Si no tienes acceso al Marketplace, pídele el número al equipo de Adstter.
+Entra con tu cuenta de administrador de Adstter y anota el **número de versión** del canal que vas a instalar (por ejemplo `2026102900`). Si no tienes acceso al Marketplace, pídele el número al equipo de Adstter.
 
 > El botón **Descargar** del Marketplace baja el **paquete de actualización** (`.tar.zst`), que el agente usa para actualizar equipos que ya tienen Adstter OS. **No sirve para instalar un equipo nuevo.** El instalador se baja de GitHub, como se explica abajo.
 
 ### Descargar el instalador
 
 1. Abre la versión en GitHub (necesitas acceso a la organización `adstter`), cambiando `<versión>` por la que anotaste:
-   - `https://github.com/adstter/adstter-os/releases/tag/v<versión>`, por ejemplo [v2026102800](https://github.com/adstter/adstter-os/releases/tag/v2026102800).
+   - `https://github.com/adstter/adstter-os/releases/tag/v<versión>`, por ejemplo [v2026102900](https://github.com/adstter/adstter-os/releases/tag/v2026102900).
    - Para pruebas internas también puedes usar la última versión construida: [Releases → Latest](https://github.com/adstter/adstter-os/releases/latest). Puede ser más nueva que piloto y live; no la uses en pantallas de clientes.
 2. En **Assets**, descarga **`adstter-os-installer_<versión>.img`** (unos 1,1 GB). **No hay que descomprimirlo.**
    - No uses `adstter-os_<versión>.tar.zst`: es el paquete de actualización del Marketplace.
@@ -171,6 +178,30 @@ En unos minutos (depende de cuántos anuncios tenga que descargar) la pantalla r
 - **Cortes de luz y fallas:** el equipo vuelve a arrancar solo (si ajustaste la BIOS), el player se reinicia solo si se cierra o se congela, y si una actualización del sistema falla, vuelve sola a la versión anterior.
 - **Reinicio diario:** está apagado por defecto; Adstter puede activarlo por equipo.
 - **Seguridad:** el equipo no tiene escritorio, ni usuario para entrar, ni acceso remoto abierto. Todo se administra desde Adstter.
+
+## Pantalla, video y audio
+
+Desde la versión **2026102900**, Adstter OS hace solo esto (no hay que configurar nada):
+
+| Qué | Cómo queda |
+|---|---|
+| **Video** | Se presenta sincronizado con la pantalla (sin cortes ni parpadeos al moverse la imagen o al cambiar de anuncio) |
+| **Resolución** | La de la pantalla, pero en una **TV 4K** el equipo trabaja en **1920x1080 a 60 Hz** (el contenido de Adstter es 1080p y así ocupa toda la pantalla) |
+| **Audio** | Sale por donde lo elige el sistema (normalmente el jack de 3,5 mm o el HDMI de la pantalla conectada) |
+| **Volumen** | El **Volumen del sistema** de la pantalla en el panel de Adstter se aplica al equipo |
+| **Reiniciar dispositivo** | El botón del panel de Adstter reinicia el equipo (antes quedaba un error `[REBOOT]` en la bitácora) |
+
+**Todavía no se puede desde el equipo** (llega con una actualización del player): elegir la **salida de audio** (HDMI o jack de 3,5 mm), la **resolución** o la **rotación** (pantallas verticales). Mientras tanto:
+
+- Si el contenido se ve en una **esquina** o más pequeño que la pantalla, activa **Ajustar resolución a pantalla** en la configuración de la pantalla en el panel de Adstter.
+- Si el audio no sale por donde se necesita, o la pantalla es vertical, anótalo en el reporte de la prueba con el código de la pantalla: es lo siguiente que se agrega (al player y a las órdenes de soporte).
+
+### Qué reportar al probar
+
+- **Video:** si algún video todavía parpadea, un **video corto con el celular** de la pantalla (mejor que una foto), el nombre del anuncio y la resolución de la TV.
+- **Reinicio:** presiona **Reiniciar dispositivo** en el panel: el equipo debe reiniciarse en menos de un minuto y volver solo a reproducir. Revisa la bitácora.
+- **Volumen y audio:** si cambiar el volumen en el panel se nota en el equipo, y por dónde sale el audio (HDMI o jack).
+- **Contenido en la esquina:** si con una TV 4K el contenido ahora ocupa toda la pantalla.
 
 ## Métodos manuales (sin el instalador)
 
